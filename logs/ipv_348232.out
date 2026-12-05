@@ -1,0 +1,21 @@
+
+Starting Parallel IPV Risk Simulation...
+Population Size: 1,000,000
+Core Count: 2
+
+Simulation Results
+----------------------------------------
+Population Size:      1,000,000
+Average Risk Score:   2.0490
+Minimum Risk Score:   -2.3500
+Maximum Risk Score:   6.4500
+Low Risk Count:       483,166
+Moderate Risk Count:  500,090
+High Risk Count:      16,744
+
+Performance
+----------------------------------------
+Runtime: 5.5830 seconds
+
+Results saved to:
+results/parallel_results_2_cores.csv

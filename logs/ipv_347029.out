@@ -1,0 +1,2 @@
+/var/spool/slurmd.spool/job347029/slurm_script: line 10: export: `OMP_NUM_THREADS+1': not a valid identifier
+/home/kjacklyn/mamba_envs/pi_project_env/bin/python: can't open file '/home/kjacklyn/IPV-risk-factor-analysis/ src/ipv_parallel.oy': [Errno 2] No such file or directory

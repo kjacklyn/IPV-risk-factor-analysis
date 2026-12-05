@@ -1,0 +1,2 @@
+/var/spool/slurmd.spool/job346856/slurm_script: line 10: export: `OMP_NUM_THREADS+16': not a valid identifier
+/var/spool/slurmd.spool/job346856/slurm_script: line 12: python: command not found
