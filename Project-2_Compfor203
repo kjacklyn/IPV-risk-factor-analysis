@@ -1,0 +1,39 @@
+
+Parallel Performance Analysis of an IPV Risk Factor Monte Carlo Simulation	
+This project investigates the performance impact of parallelization on a Monte Carlo simulation used to model intimate partner violence (IPV) risk factors within a simulated population. The simulation generates one million virtual participants, calculates a risk score for each participant, and classifies individuals into low-, moderate-, and high-risk categories.
+The original serial implementation executes the entire simulation using a single CPU core. A parallel implementation was developed using Python's multiprocessing library to distribute the workload across multiple CPU cores. Performance was evaluated by measuring runtime, speedup, efficiency, and scalability across multiple core counts on the University of Michigan Great Lakes cluster.
+Methods
+ 
+•	Population size: 1,000,000
+•	Serial implementation
+•	Parallel implementation using multiprocessing
+•	Core counts: 1, 2, 4, 8 & 16
+•	Great Lakes cluster
+ 
+SLURM batch job Serial Implementation
+The serial version of the program simulates a population of 1,000,000 individuals using a single CPU core. For each participant, risk factors are generated, a risk score is calculated, and the participant is assigned to a risk category.
+Parallel Implementation
+The parallel version uses Python's multiprocessing.Pool class to divide the simulation workload into chunks. Each worker process simulates a subset of the population and returns summary statistics. Results are aggregated after all worker processes finish execution. 
+Great Lakes Runs
+Cores	Mean Time	Std Dev	Speedup	Efficiency
+1	20.225	5.962	1.00	100%
+2	9.088	0.174	2.226	111%
+4	7.430	1.015	2.722	68%
+8	5.356	0.026	3.776	47%
+16	5.875	0.018	3.442	22%
+
+ 
+Figure 1. Measured speedup, ideal speedup, and Amdahl-predicted speedup for the IPV Monte Carlo simulation.
+Memory-Bound vs CPU-Bound Analysis
+The simulation appears to be CPU-bound rather than memory-bound. Great Lakes job statistics showed CPU efficiencies ranging from 84.6% to 100% while memory usage remained low, ranging from approximately 49 MB to 156 MB out of the 4 GB requested. Runtime improved substantially as additional CPU cores were added, indicating that processor computation rather than memory availability was the primary performance limitation.
+Amdahl's Law Analysis
+Parallel Fraction = 0.84 	Maximum Theoretical Speedup = 6.25x
+Cores	Measured	Predicted
+1	1.000	1.000
+2	2.226	1.724
+4	2.722	2.500
+8	3.776	3.125
+16	3.442	3.571
+
+Result(s) & Project Conclusion…
+Parallelization reduced execution time significantly and achieved a maximum measured speedup of approximately 3.78×. Great Lakes execution confirmed successful scalability while Amdahl's Law accurately predicted diminishing returns at higher core counts.
