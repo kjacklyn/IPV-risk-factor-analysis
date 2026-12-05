@@ -1,0 +1,10 @@
+Metric,Value
+Population Size,1000000.0
+Average Risk Score,2.0506179500000017
+Minimum Risk Score,-2.35
+Maximum Risk Score,6.45
+Low Risk Count,482352.0
+Moderate Risk Count,500897.0
+High Risk Count,16751.0
+Runtime Seconds,5.375894199940376
+Core Count,8.0
